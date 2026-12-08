@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X-PORT PIZZERIA &amp; GRILLHOUSE — Offizielles Menü 2027</title>
+  <link rel="preconnect" href="https://commons.wikimedia.org" crossorigin />
+  <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin />
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navigation (top-nav) -->
+  <header class="top-nav" id="top-nav">
+    <div class="container top-nav-inner">
+      <a href="#top" class="brand-anchor" data-scroll-target="top" aria-label="X-Port Pizzeria & Grillhouse Home">
+        <img
+          src="xport-logo.jpg"
+          alt="X-Port Pizzeria & Grillhouse Logo"
+          class="brand-logo-thumb"
+          decoding="async"
+        />
+        <div class="brand-wordmark">
+          <span class="brand-wordmark-main">X-PORT</span>
+          <span class="brand-wordmark-sub">Pizzeria &amp; Grillhouse</span>
+        </div>
+      </a>
+
+      <nav class="top-nav-links" aria-label="Featured menu sections">
+        <a href="#cat-salads" class="top-nav-link" data-scroll-target="cat-salads" data-i18n="navSalads">Salate</a>
+        <a href="#cat-grill-menus" class="top-nav-link" data-scroll-target="cat-grill-menus" data-i18n="navGrill">Grill</a>
+        <a href="#cat-beef-shawarma" class="top-nav-link" data-scroll-target="cat-beef-shawarma" data-i18n="navShawarma">Shawarma</a>
+        <a href="#cat-beef-burgers" class="top-nav-link" data-scroll-target="cat-beef-burgers" data-i18n="navBurgers">Burger</a>
+        <a href="#cat-pizzas" class="top-nav-link" data-scroll-target="cat-pizzas" data-i18n="navPizzas">Pizzen</a>
+      </nav>
+
+      <div class="top-nav-controls">
+        <div class="lang-switch" role="group" aria-label="Menu Language">
+          <button type="button" class="lang-btn is-active" data-lang="de">DE</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="both">DE / EN</button>
+        </div>
+
+        <button
+          type="button"
+          class="nav-hamburger"
+          id="open-mobile-nav"
+          aria-label="Open menu categories"
+          aria-expanded="false"
+          aria-controls="mobile-sheet"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Full-Screen Black Sheet (< 768px) -->
+  <div class="mobile-sheet" id="mobile-sheet" aria-hidden="true">
+    <div class="m-stripe-divider"></div>
+    <div class="mobile-sheet-header">
+      <span class="brand-wordmark-main" data-i18n="mobileHeader">MENÜ-KATEGORIEN</span>
+      <button
+        type="button"
+        class="button-icon"
+        id="close-mobile-nav"
+        aria-label="Close menu categories"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav class="mobile-sheet-body" id="mobile-sheet-links" aria-label="Mobile category list"></nav>
+  </div>
+
+  <main class="page-main" id="top">
+    <!-- Compact Brand Header (Logo + Banner readable, Menu starts immediately) -->
+    <section class="menu-intro-bar" aria-label="X-Port Pizzeria & Grillhouse">
+      <div class="container menu-intro-inner">
+        <div class="menu-intro-brand">
+          <div class="hero-logo-frame">
+            <img
+              src="xport-logo.jpg"
+              alt="X-Port Pizzeria & Grillhouse Crest"
+              decoding="async"
+            />
+          </div>
+          <div class="brand-banner-wrap">
+            <img
+              src="xport-banner.png"
+              alt="X-Port Pizzeria x Grillhouse — The Best Fast Food in Town!"
+              class="brand-banner-img"
+              decoding="async"
+            />
+          </div>
+        </div>
+        <div class="menu-intro-meta">
+          <div class="hero-kicker">
+            <span data-i18n="heroKicker">OFFIZIELLES MENÜ 2027 · DE / EN</span>
+          </div>
+          <h1 class="hero-title" id="hero-heading">SPEISEKARTE · MENU</h1>
+        </div>
+      </div>
+      <div class="m-stripe-divider" aria-hidden="true"></div>
+    </section>
+
+    <!-- Sticky Scrollable Category Rail + Filter Toolbar -->
+    <div class="category-rail-wrap" id="menu-navigation">
+      <div class="container category-rail-inner">
+        <nav
+          class="category-tabs-scroll"
+          id="category-tabs"
+          aria-label="Menu Categories"
+        ></nav>
+      </div>
+    </div>
+
+    <section class="menu-toolbar-band" aria-label="Filter menu">
+      <div class="container">
+        <div class="menu-toolbar">
+          <div class="search-box">
+            <label for="menu-search" class="sr-only">Search dishes or ingredients</label>
+            <input
+              type="search"
+              id="menu-search"
+              class="text-input"
+              placeholder="Gericht oder Zutat suchen (z.B. Kebab, Speck, Vegi)..."
+              autocomplete="off"
+            />
+            <button
+              type="button"
+              id="search-clear"
+              class="search-clear-btn"
+              aria-label="Suche löschen"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+          <div class="menu-count-meta" id="visible-count-label">ZEIGE 55 VON 55 GERICHTEN</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Menu Sections Container -->
+    <div id="menu-sections-root"></div>
+
+    <!-- Empty Search State -->
+    <div class="container empty-search-state" id="empty-search-state">
+      <h2 class="empty-search-title" data-i18n="emptyTitle">KEINE PASSENDEN GERICHTE GEFUNDEN</h2>
+      <p class="section-note" style="margin: 0 auto 24px;" data-i18n="emptyNote">
+        Versuchen Sie eine andere Zutat oder setzen Sie den Filter zurück, um alle 10 Kategorien anzuzeigen.
+      </p>
+      <button type="button" class="button-primary-outline" id="reset-search-btn" data-i18n="resetBtn">
+        FILTER ZURÜCKSETZEN
+      </button>
+    </div>
+
+    <!-- Menu Spec Cell Telemetry Strip -->
+    <section class="spec-band" aria-label="Menu specifications">
+      <div class="container">
+        <div class="spec-grid">
+          <div class="spec-cell">
+            <div class="spec-value" id="stat-dishes">55</div>
+            <div class="spec-label" data-i18n="statItems">MENÜPUNKTE</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-value">10</div>
+            <div class="spec-label" data-i18n="statCategories">KATEGORIEN</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-value">33 / 40 CM</div>
+            <div class="spec-label" data-i18n="statPizzaSizes">PIZZAGRÖSSEN</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-value">CHF</div>
+            <div class="spec-label" data-i18n="statPricing">SCHWEIZER PREISE</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <img
+            src="xport-logo.jpg"
+            alt="X-Port Pizzeria & Grillhouse Logo"
+            class="footer-logo-img"
+          />
+          <div class="m-stripe-divider m-stripe-short" aria-hidden="true"></div>
+          <p class="card-desc" data-i18n="footerBrandDesc">
+            X-Port Pizzeria &amp; Grillhouse — Frisch zubereitete Salate, Grill-Menüs, Shawarma, Crispy Chicken, Burger, hausgemachte Falafel und Pizzen aus knusprigem Teig.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="footer-col-title">GRILL &amp; SHAWARMA</h2>
+          <ul class="footer-link-list">
+            <li><a href="#cat-salads" class="footer-link" data-scroll-target="cat-salads">Salate / Salads</a></li>
+            <li><a href="#cat-snacks" class="footer-link" data-scroll-target="cat-snacks">Snacks</a></li>
+            <li><a href="#cat-grill-menus" class="footer-link" data-scroll-target="cat-grill-menus">Grill Menüs</a></li>
+            <li><a href="#cat-beef-shawarma" class="footer-link" data-scroll-target="cat-beef-shawarma">Beef Steak Shawarma</a></li>
+            <li><a href="#cat-chicken-shawarma" class="footer-link" data-scroll-target="cat-chicken-shawarma">Chicken Shawarma</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-col-title" data-i18n="footerColBurgers">BURGER, FALAFEL &amp; PIZZEN</h2>
+          <ul class="footer-link-list">
+            <li><a href="#cat-crispy-chicken" class="footer-link" data-scroll-target="cat-crispy-chicken">Crispy Chicken</a></li>
+            <li><a href="#cat-beef-burgers" class="footer-link" data-scroll-target="cat-beef-burgers">Grilled Beef Burgers</a></li>
+            <li><a href="#cat-falafel" class="footer-link" data-scroll-target="cat-falafel">Hausgemachte Falafel Vegi</a></li>
+            <li><a href="#cat-plates" class="footer-link" data-scroll-target="cat-plates">Teller / Plates</a></li>
+            <li><a href="#cat-pizzas" class="footer-link" data-scroll-target="cat-pizzas">Pizzen (33 cm &amp; 40 cm)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-col-title" data-i18n="footerNotesTitle">HINWEISE</h2>
+          <ul class="footer-link-list">
+            <li class="footer-link" data-i18n="footerNote1">Alle Falafelgerichte werden mit Hummus serviert.</li>
+            <li class="footer-link" data-i18n="footerNote2">Alle Pizzen bestehen aus knusprigem Teig, Tomatensauce, Mozzarella und Oregano.</li>
+            <li class="footer-link" data-i18n="footerNote3">Alle Preise in Schweizer Franken (CHF).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-caption" data-i18n="footerCaption">© 2027 X-PORT PIZZERIA &amp; GRILLHOUSE. ALLE PREISE IN CHF.</p>
+        <button
+          type="button"
+          class="button-icon"
+          id="back-to-top-btn"
+          data-scroll-target="top"
+          aria-label="Scroll back to top"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
